@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Teacher Dashboard - Synergia</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fff;
+      color: #333;
+      text-align: center;
+    }
+
+    h2 {
+      font-size: 2em;
+      margin: 20px 0 5px;
+    }
+
+    p.sub {
+      color: #666;
+      margin-bottom: 30px;
+    }
+
+    .teacher-stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .tstat {
+      flex: 1 1 220px;
+      padding: 20px;
+      border-radius: 10px;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .tstat:hover {
+      transform: translateY(-5px);
+    }
+
+    .blue {
+      background: #2196f3;
+    }
+
+    .darkblue {
+      background: #0d47a1;
+    }
+
+    .green {
+      background: #4caf50;
+    }
+
+    .orange {
+      background: #ff9800;
+    }
+
+    .charts,
+    .insights-row,
+    .tasks-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .chart-box,
+    .panel-box,
+    .task-box,
+    .ai-box {
+      flex: 1 1 450px;
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: left;
+      color: #333;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      transition: 0.3s;
+    }
+
+    .chart-box:hover,
+    .panel-box:hover,
+    .task-box:hover,
+    .ai-box:hover {
+      transform: translateY(-5px);
+    }
+
+    canvas {
+      width: 100%;
+      height: 250px;
+    }
+
+    .insight {
+      margin: 10px 0;
+      padding: 10px;
+      background: #f4f4f4;
+      border-radius: 6px;
+    }
+
+    .voice-box textarea {
+      width: 100%;
+      height: 120px;
+      margin: 10px 0;
+    }
+
+    .btn {
+      background: #2196f3;
+      border: none;
+      color: #fff;
+      padding: 10px 16px;
+      margin: 6px;
+      font-size: 1em;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #1976d2;
+    }
+
+    .yellow-btn {
+      background: #ffeb3b;
+      color: #333;
+    }
+
+    .task-item {
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 6px;
+      background: #f9f9f9;
+    }
+
+    .task-item button {
+      margin: 5px;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: #fff;
+      color: #333;
+      padding: 20px;
+      border-radius: 10px;
+      width: 350px;
+      text-align: center;
+    }
+
+    .close {
+      float: right;
+      cursor: pointer;
+      font-size: 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <h2>Experience the Teacher Dashboard</h2>
+  <p class="sub">Smart teaching tools & analytics</p> <!-- Stat Cards -->
+  <div class="teacher-stats">
+    <div class="tstat blue" onclick="openStat('students')">
+      <h3>👩‍🎓 Total Students</h3>
+      <h1>90</h1>
+      <p>Across 3 Classes</p>
+    </div>
+    <div class="tstat darkblue" onclick="openStat('performance')">
+      <h3>📈 Avg Performance</h3>
+      <h1>B+</h1>
+      <p>+0.6 from last month</p>
+    </div>
+    <div class="tstat green" onclick="openStat('attendance')">
+      <h3>🗓 Class Attendance</h3>
+      <h1>93%</h1>
+      <p>Above Target</p>
+    </div>
+    <div class="tstat orange" onclick="openStat('tasks')">
+      <h3>📝 Pending Tasks</h3>
+      <h1>12</h1>
+      <p>Due this week</p>
+    </div>
+  </div> <!-- Charts -->
+  <div class="charts">
+    <div class="chart-box">
+      <h3>📊 Weekly Attendance</h3>
+      <p>Student attendance patterns over the week</p>
+      <canvas id="weeklyChart"></canvas>
+    </div>
+    <div class="chart-box">
+      <h3>📚 Subject Performance</h3>
+      <p>Academic performance across different subjects</p>
+      <canvas id="subjectPerf"></canvas>
+    </div>
+  </div> <!-- AI Insights & Voice -->
+  <div class="insights-row">
+    <div class="panel-box">
+      <h3>🤖 AI Teaching Insights</h3>
+      <p>Smart analytics to improve your teaching</p>
+      <div class="insight">⚠ Attendance Alert: Class A2 showing 15% lower engagement in last 3 sessions</div>
+      <div class="insight">📊 Performance Trend: Mathematics score improved by 12% after AI-assisted teaching</div>
+      <div class="insight">📌 Workload Balance: You have 20% more grading load than avg this week</div>
+      <button class="btn">Get More Insights</button>
+    </div>
+    <div class="panel-box voice-box">
+      <h3>🎤 Voice to Notes</h3>
+      <p>Dictate assignment and remarks instantly</p>
+      <textarea placeholder="Your dictated notes appear here..."></textarea>
+      <button class="btn">🎙 Start Recording</button>
+      <button class="btn yellow-btn">📑 View Notes</button>
+    </div>
+  </div> <!-- Class Overview & Tasks -->
+  <div class="tasks-row">
+    <div class="task-box">
+      <h3>🏫 Class Overview</h3>
+      <div class="insight">Class A1 Attendance: 95% (+3% from last week)</div>
+      <div class="insight">Class A2 Attendance: 80% (-5% from last week)</div>
+      <div class="insight">Class B1 Attendance: 88% (+1% from last week)</div>
+      <div class="insight">Class B2 Attendance: 92% (+2% from last week)</div>
+    </div>
+    <div class="task-box">
+      <h3>📝 Pending Tasks</h3>
+      <div class="task-item">Grade Math Test <button class="btn">High</button><button class="btn">Start</button></div>
+      <div class="task-item">Review Lab Reports <button class="btn">Medium</button><button class="btn">Start</button>
+      </div>
+      <div class="task-item">Prepare Quiz <button class="btn">Low</button><button class="btn">Start</button></div>
+    </div>
+  </div> <!-- AI Grading Assistant -->
+  <div class="ai-box">
+    <h3>🤖 AI Grading Assistant</h3>
+    <p>Automated grading with intelligent feedback</p>
+    <button class="btn">Start AI Grading Session</button>
+  </div> <!-- Modal for Stat Details -->
+  <div id="statModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h3 id="statTitle"></h3>
+      <p id="statDetail"></p>
+    </div>
+  </div>
+  <script>
+    function openStat(type) {
+      let title = "", detail = "";
+      if (type === 'students') { title = "Total Students"; detail = "You are currently managing 90 students across 3 classes."; }
+      if (type === 'performance') { title = "Average Performance"; detail = "Your students are performing at B+ average, 0.6 higher than last month."; }
+      if (type === 'attendance') { title = "Class Attendance"; detail = "Overall attendance is 93%, above your target goal."; }
+      if (type === 'tasks') { title = "Pending Tasks"; detail = "You have 12 pending tasks due this week. Prioritize grading and assignments."; }
+      document.getElementById("statTitle").innerText = title;
+      document.getElementById("statDetail").innerText = detail;
+      document.getElementById("statModal").style.display = 'flex';
+    }
+    function closeModal() { document.getElementById("statModal").style.display = 'none'; }
+
+    // Charts
+    window.onload = function () {
+      const ctx1 = document.getElementById('weeklyChart').getContext('2d');
+      new Chart(ctx1, { type: 'line', data: { labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], datasets: [{ label: 'Attendance %', data: [95, 90, 85, 93, 88, 70, 0], borderColor: 'blue', fill: false, tension: 0.3 }] }, options: { scales: { y: { beginAtZero: true, max: 100 } } } });
+
+      const ctx2 = document.getElementById('subjectPerf').getContext('2d');
+      new Chart(ctx2, { type: 'bar', data: { labels: ['Maths', 'Science', 'English', 'History', 'Physics'], datasets: [{ label: 'Score', data: [82, 90, 75, 88, 80], backgroundColor: 'blue' }] }, options: { scales: { y: { beginAtZero: true, max: 100 } } } });
+    }
+  </script>
+</body>
+
+</html>

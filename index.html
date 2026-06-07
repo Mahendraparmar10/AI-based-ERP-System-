@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Synergia</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #ae7f94, #c166b3, #b08e62);
+      color: white;
+      text-align: center;
+    }
+
+    h1 {
+      margin-top: 30px;
+      font-size: 2.5em;
+    }
+
+    p.tagline {
+      max-width: 700px;
+      margin: 10px auto 20px;
+      font-size: 1.1em;
+    }
+
+    .buttons {
+      margin: 20px 0;
+    }
+
+    .btn {
+      background: #64b5f6;
+      border: none;
+      color: #fff;
+      padding: 10px 16px;
+      margin: 6px;
+      font-size: 1em;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #42a5f5;
+      transform: scale(1.05);
+    }
+
+    /* Feature cards */
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 20px;
+    }
+
+    .feature {
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 20px;
+      margin: 10px;
+      width: 280px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .feature:hover {
+      background: rgba(255,255,255,0.2);
+      transform: translateY(-5px);
+    }
+
+    /* Dashboard hidden by default */
+    #studentDashboard {
+      display: none;
+      margin: 30px auto;
+      max-width: 1100px;
+      text-align: center;
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin: 20px 0;
+    }
+
+    .stat {
+      flex: 1 1 200px;
+      background: rgba(210, 210, 219, 0.1);
+      border-radius: 10px;
+      padding: 20px;
+      transition: 0.3s;
+    }
+
+    .stat:hover {
+      transform: translateY(-5px);
+    }
+
+    .charts, .panels, .achievements-tasks {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin: 20px 0;
+    }
+
+    .chart, .panel, .achievements, .tasks, .voice {
+      flex: 1 1 400px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    canvas {
+      width: 100%;
+      height: 250px;
+      background: white;
+      border-radius: 6px;
+    }
+
+    .achievements div, .tasks ul {
+      text-align: left; 
+    }
+
+    .tasks ul {
+      list-style: square;
+      padding-left: 20px;
+    }
+
+    .voice button {
+      margin: 8px;
+    }
+
+    /* Focus Panel */
+    .focus-icon {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    /* Modals */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: #fff;
+      color: #333;
+      padding: 20px;
+      border-radius: 10px;
+      width: 350px;
+      text-align: center;
+    }
+
+    .modal-content input {
+      width: 90%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    a.btn {
+  text-decoration: none;
+  display: inline-block;
+}
+
+    .close {
+      float: right;
+      cursor: pointer;
+      font-size: 20px;
+    }
+
+    .schedule {
+      margin-top: 10px;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Landing Page -->
+  <h1>Synergia</h1>
+  <p class="tagline">
+    Revolutionizing school and college management with artificial intelligence, predictive analytics and engaging user experience
+  </p>
+
+  <div class="buttons">
+  
+  <a href="signup.html" class="btn">Sign in</a>
+  <a href="create.html" class="btn">Create Account</a>
+
+  
+  <button class="btn" onclick="openStudent()">Student</button>
+  <a href="teacher.html" class="btn">Teacher</a>
+  <button class="btn" onclick="alert('Parent dashboard coming soon!')">Parent</button>
+  <button class="btn" onclick="alert('Admin dashboard coming soon!')">Admin</button>
+</div>
+  <div class="features">
+    <div class="feature"><h3>🤖 AI & Powered learning</h3><p>Personalize study plans and intelligent tutorial</p></div>
+    <div class="feature"><h3>📊 Advanced Analytics</h3><p>Deep insights into performance and engagement</p></div>
+    <div class="feature"><h3>🏆 Gamified Experience</h3><p>Badges, streaks and achievements to motivate learning</p></div>
+    <div class="feature"><h3>⚙ Smart Automation</h3><p>Automated grading, scheduling and resource management</p></div>
+    <div class="feature"><h3>🔮 Predictive Insights</h3><p>AI-driven predictions for better decision-making</p></div>
+    <div class="feature"><h3>💬 Intelligent Communication</h3><p>AI chatbot and voice assistant for instant support</p></div>
+  </div>
+
+  <!-- Student Dashboard -->
+  <div id="studentDashboard">
+    <h2>Experience the student dashboard</h2>
+    <p>AI-powered learning experience</p>
+
+    <div class="stats">
+      <div class="stat"><h3>Current Grade</h3><p>Grade: A (↑ 10% vs last month)</p></div>
+      <div class="stat"><h3>Study Streak</h3><p>15 days continuous</p></div>
+      <div class="stat"><h3>Attendance</h3><p>92%</p></div>
+      <div class="stat"><h3>AI Study Points</h3><p>2480 (+50 today)</p></div>
+    </div>
+
+    <div class="charts">
+      <div class="chart"><h3>Weekly Attendance</h3><canvas id="attendanceChart"></canvas></div>
+      <div class="chart"><h3>Subject Performance</h3><canvas id="subjectChart"></canvas></div>
+    </div>
+
+    <div class="panels">
+      <div class="panel"><h3>Focus Level</h3>
+        <div class="focus-icon">🧠</div>
+        <p>AI detected engagement: High</p>
+      </div>
+      <div class="panel"><h3>AI Study Plan</h3>
+        <p>Personalized recommendations</p>
+        <button class="btn" onclick="generateSchedule()">Get AI Study Schedule</button>
+        <div id="scheduleBox" class="schedule"></div>
+      </div>
+    </div>
+
+    <div class="achievements-tasks">
+      <div class="achievements">
+        <h3>Recent Achievements</h3>
+        <div>🎖 Perfect Attendance</div>
+        <div>🧮 Math Warrior</div>
+        <div>🔥 Study Streak</div>
+        <div>⭐ Top Performance</div>
+      </div>
+      <div class="tasks">
+        <h3>Upcoming Tasks</h3>
+        <ul>
+          <li>Lab report submission</li>
+          <li>Maths Chapter Review</li>
+          <li>English Essay Draft</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="voice">
+      <h3>AI Voice Tutor</h3>
+      <p>Ask me anything</p>
+      <button class="btn">Start Voice Chat</button>
+      <button class="btn">Browse Topics</button>
+    </div>
+  </div>
+
+  <!-- Sign in Modal -->
+  <div id="signinModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('signin')">&times;</span>
+      <h3>Sign In</h3>
+      <input type="text" placeholder="Email">
+      <input type="password" placeholder="Password">
+      <button class="btn">Login</button>
+    </div>
+  </div>
+
+  <!-- Create Account Modal -->
+  <div id="createModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('create')">&times;</span>
+      <h3>Create Account</h3>
+      <input type="text" placeholder="Full Name">
+      <input type="email" placeholder="Email">
+      <input type="password" placeholder="Password">
+      <button class="btn">Register</button>
+    </div>
+  </div>
+
+<script>
+  function openStudent() {
+    document.getElementById("studentDashboard").style.display = "block";
+    document.getElementById("studentDashboard").scrollIntoView({behavior: "smooth"});
+    drawCharts();
+  }
+
+  function drawCharts() {
+    // Weekly Attendance Line Chart
+    const ctx1 = document.getElementById('attendanceChart').getContext('2d');
+    new Chart(ctx1, {
+      type: 'line',
+      data: {
+        labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+        datasets: [{
+          label: 'Attendance %',
+          data: [100, 90, 95, 80, 85, 70, 0],
+          borderColor: 'blue',
+          fill: false,
+          tension: 0.3
+        }]
+      },
+      options: { scales: { y: { beginAtZero:true, max:100 } } }
+    });
+
+    // Subject Performance Bar Chart
+    const ctx2 = document.getElementById('subjectChart').getContext('2d');
+    new Chart(ctx2, {
+      type: 'bar',
+      data: {
+        labels: ['Maths','Science','English','History','Physics'],
+        datasets: [{
+          label: 'Score',
+          data: [80, 90, 70, 85, 75],
+          backgroundColor: 'orange'
+        }]
+      },
+      options: { scales: { y: { beginAtZero:true, max:100 } } }
+    });
+  }
+
+  function generateSchedule(){
+    let schedule = `
+      <ul>
+        <li>Math: 2 hours (Algebra + Practice)</li>
+        <li>Physics: 1.5 hours (Revision)</li>
+        <li>English: 1 hour (Essay Writing)</li>
+        <li>Chemistry: 1 hour (Periodic Table)</li>
+        <li>Breaks: 15 min between subjects</li>
+      </ul>`;
+    document.getElementById("scheduleBox").innerHTML = schedule;
+  }
+
+  // Modal Functions
+  function openModal(type){
+    if(type==='signin') document.getElementById('signinModal').style.display='flex';
+    else document.getElementById('createModal').style.display='flex';
+  }
+
+  function closeModal(type){
+    if(type==='signin') document.getElementById('signinModal').style.display='none';
+    else document.getElementById('createModal').style.display='none';
+  }
+</script>
+
+</body>
+</html>
